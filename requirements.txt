@@ -1,6 +1,13 @@
+# Streamlit application and serialized model inference
 streamlit
 pandas==2.3.3
 numpy==2.3.5
 scikit-learn==1.8.0
 joblib==1.5.3
 plotly
+
+# Notebook development and exploratory analysis
+matplotlib
+seaborn
+jupyter
+ipykernel
