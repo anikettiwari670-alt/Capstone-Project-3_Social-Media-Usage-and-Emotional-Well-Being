@@ -80,7 +80,7 @@ with col1:
 
     age = st.number_input(
         "Age",
-        min_value=1,
+        min_value=10,
         max_value=100,
         value=25,
         step=1
@@ -88,7 +88,7 @@ with col1:
 
     gender = st.selectbox(
         "Gender",
-        ["Male", "Female"]
+        ["Male", "Female", "Non-binary"]
     )
 
     platform = st.selectbox(
@@ -97,8 +97,8 @@ with col1:
             "Instagram",
             "Facebook",
             "Twitter",
-            "YouTube",
-            "TikTok",
+            "Whatsapp",
+            "Telegram",
             "LinkedIn",
             "Snapchat"
         ]
@@ -107,6 +107,7 @@ with col1:
     daily_usage = st.number_input(
         "Daily Usage Time (minutes)",
         min_value=0.0,
+        max_value=1440.0,
         value=120.0,
         step=1.0
     )
