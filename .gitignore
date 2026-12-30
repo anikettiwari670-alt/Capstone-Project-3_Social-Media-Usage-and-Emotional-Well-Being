@@ -39,3 +39,6 @@ desktop.ini
 
 # Streamlit local state
 .streamlit/config.local.toml
+
+# Locally downloaded datasets (not distributed with this project)
+/data/
