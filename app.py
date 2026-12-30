@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import joblib
+from pathlib import Path
 
 
 # ============================================================
@@ -18,9 +19,10 @@ st.set_page_config(
 # FILE PATHS
 # ============================================================
 
-MODEL_PATH = "best_model.joblib"
-SCALER_PATH = "scaler.joblib"
-COLUMNS_PATH = "model_columns.joblib"
+APP_DIR = Path(__file__).resolve().parent
+MODEL_PATH = APP_DIR / "best_model.joblib"
+SCALER_PATH = APP_DIR / "scaler.joblib"
+COLUMNS_PATH = APP_DIR / "model_columns.joblib"
 
 
 # ============================================================
@@ -30,9 +32,13 @@ COLUMNS_PATH = "model_columns.joblib"
 @st.cache_resource
 def load_artifacts():
 
+    required = [MODEL_PATH, SCALER_PATH, COLUMNS_PATH]
+    missing = [path.name for path in required if not path.is_file()]
+    if missing:
+        raise FileNotFoundError("Missing model artifact(s): " + ", ".join(missing))
     model = joblib.load(MODEL_PATH)
     scaler = joblib.load(SCALER_PATH)
-    model_columns = joblib.load(COLUMNS_PATH)
+    model_columns = list(joblib.load(COLUMNS_PATH))
 
     return model, scaler, model_columns
 
